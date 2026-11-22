@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Domains and Kingdoms Drag & Drop</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f7fb;
+    text-align:center;
+    margin:20px;
+}
+
+h1{
+    color:#0f766e;
+}
+
+#wordBank{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:10px;
+    margin-bottom:20px;
+}
+
+.label{
+    background:#2563eb;
+    color:white;
+    padding:10px 15px;
+    border-radius:8px;
+    cursor:grab;
+    user-select:none;
+    font-weight:bold;
+}
+
+.label.used{
+    opacity:0.4;
+    pointer-events:none;
+}
+
+#diagramContainer{
+    position:relative;
+    display:inline-block;
+}
+
+#diagram{
+    max-width:100%;
+    height:auto;
+    border:2px solid #333;
+}
+
+.dropzone{
+    position:absolute;
+    width:130px;
+    height:42px;
+    background:white;
+    border:3px dashed #7c3aed;
+    border-radius:8px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:bold;
+    font-size:16px;
+}
+
+.correct{
+    background:#22c55e;
+    color:white;
+    border-color:#166534;
+}
+
+#score{
+    margin-top:20px;
+    font-size:1.3rem;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<h1>Domains and Kingdoms Classification</h1>
+
+<p>Drag each label to the correct box.</p>
+
+<div id="wordBank">
+
+<div class="label" draggable="true" data-answer="Bacteria">Bacteria</div>
+<div class="label" draggable="true" data-answer="Archaea">Archaea</div>
+<div class="label" draggable="true" data-answer="Protista">Protista</div>
+<div class="label" draggable="true" data-answer="Plantae">Plantae</div>
+<div class="label" draggable="true" data-answer="Fungi">Fungi</div>
+<div class="label" draggable="true" data-answer="Animalia">Animalia</div>
+<div class="label" draggable="true" data-answer="Eukarya">Eukarya</div>
+
+</div>
+
+<div id="diagramContainer">
+
+<img id="diagram"
+src="https://maxbowman14.github.io/domain.png"
+alt="Domains and Kingdoms Tree">
+
+<!-- TOP BOXES -->
+
+<div class="dropzone"
+style="left:38%; top:27%;"
+data-match="Protista"></div>
+
+<div class="dropzone"
+style="left:58%; top:27%;"
+data-match="Plantae"></div>
+
+<div class="dropzone"
+style="left:72%; top:27%;"
+data-match="Fungi"></div>
+
+<div class="dropzone"
+style="left:86%; top:27%;"
+data-match="Animalia"></div>
+
+<!-- MIDDLE BOXES -->
+
+<div class="dropzone"
+style="left:1%; top:59%;"
+data-match="Bacteria"></div>
+
+<div class="dropzone"
+style="left:17%; top:59%;"
+data-match="Archaea"></div>
+
+<div class="dropzone"
+style="left:65%; top:59%;"
+data-match="Eukarya"></div>
+
+</div>
+
+<div id="score">
+0 / 7 Correct
+</div>
+
+<script>
+
+let score = 0;
+
+const labels =
+document.querySelectorAll(".label");
+
+labels.forEach(label => {
+
+    label.addEventListener("dragstart", e => {
+        e.dataTransfer.setData(
+            "text/plain",
+            label.dataset.answer
+        );
+    });
+
+});
+
+document.querySelectorAll(".dropzone")
+.forEach(zone => {
+
+    zone.addEventListener("dragover",
+    e => {
+        e.preventDefault();
+    });
+
+    zone.addEventListener("drop",
+    e => {
+
+        e.preventDefault();
+
+        const dragged =
+        e.dataTransfer.getData("text/plain");
+
+        if (
+            dragged === zone.dataset.match &&
+            !zone.classList.contains("correct")
+        ){
+
+            zone.textContent = dragged;
+            zone.classList.add("correct");
+
+            document
+            .querySelector(
+            `[data-answer="${dragged}"]`
+            )
+            .classList.add("used");
+
+            score++;
+
+            document.getElementById(
+            "score"
+            ).textContent =
+            score + " / 7 Correct";
+
+            if(score === 7){
+
+                document.getElementById(
+                "score"
+                ).innerHTML =
+                "🎉 Excellent! You correctly identified all domains and kingdoms.";
+
+            }
+        }
+    });
+
+});
+
+</script>
+
+</body>
+</html>
