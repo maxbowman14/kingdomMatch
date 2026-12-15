@@ -45,6 +45,7 @@ h1{
     display: block;
     width: 100%;
     max-width: 1000px;
+    aspect-ratio: auto;
     margin: 20px auto;
 }
 
@@ -59,22 +60,29 @@ h1{
     position: absolute;
 
     width: 13%;
-    height: 5%;
+    height: 4.5%;
 
     transform: translate(-50%, -50%);
 
-    background: white;
-    border: 3px dashed #7c3aed;
-    border-radius: 8px;
+    background: rgba(255,255,255,0.12);
+    border: 2px solid transparent;
+    border-radius: 5px;
 
     display: flex;
     align-items: center;
     justify-content: center;
 
     font-weight: bold;
-    font-size: clamp(10px, 1.5vw, 16px);
+    font-size: clamp(9px, 1.3vw, 14px);
 
     box-sizing: border-box;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+ .dropzone:hover, .dropzone:focus-visible {
+    background: rgba(237,233,254,.85);
+    border-color: #7c3aed;
 }
 
 .correct{
@@ -119,33 +127,33 @@ h1{
 <!-- TOP BOXES -->
 
 <div class="dropzone"
-style="left:38%; top:27%;"
+style="left:45.5%; top:28.9%;"
 data-match="Protista"></div>
 
 <div class="dropzone"
-style="left:58%; top:27%;"
+style="left:65.5%; top:28.9%;"
 data-match="Plantae"></div>
 
 <div class="dropzone"
-style="left:72%; top:27%;"
+style="left:79.5%; top:28.9%;"
 data-match="Fungi"></div>
 
 <div class="dropzone"
-style="left:86%; top:27%;"
+style="left:93.5%; top:28.9%;"
 data-match="Animalia"></div>
 
 <!-- MIDDLE BOXES -->
 
 <div class="dropzone"
-style="left:1%; top:59%;"
+style="left:7.7%; top:61.9%;"
 data-match="Bacteria"></div>
 
 <div class="dropzone"
-style="left:17%; top:59%;"
+style="left:24.3%; top:61.9%;"
 data-match="Archaea"></div>
 
 <div class="dropzone"
-style="left:65%; top:59%;"
+style="left:72.4%; top:61.9%;"
 data-match="Eukarya"></div>
 
 </div>
