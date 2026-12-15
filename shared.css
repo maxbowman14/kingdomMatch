@@ -1,0 +1,17 @@
+/* Shared Classification Challenge navigation */
+#classification-shell{font-family:system-ui,Arial,sans-serif;text-align:left;color:#17324a;max-width:1160px;margin:0 auto 18px;padding:12px;box-sizing:border-box}
+#classification-shell *{box-sizing:border-box}
+#classification-shell .cc-head{background:#124a68;color:white;border-radius:14px;padding:15px 18px}
+#classification-shell .cc-head strong{font-size:1.1rem}
+#classification-shell .cc-nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+#classification-shell .cc-nav a{background:#fff;color:#135368;border:1px solid #a9cbd4;border-radius:9px;text-decoration:none;padding:9px 12px;font-size:.88rem;font-weight:700}
+#classification-shell .cc-nav a[aria-current=page]{background:#086b78;color:white;border-color:#086b78}
+#classification-shell .cc-nav a.cc-done:before{content:'✓ ';color:#16855b}
+#classification-shell .cc-nav a[aria-current=page].cc-done:before{color:#fff}
+#classification-shell .cc-nav .cc-soon{opacity:.55;cursor:not-allowed;background:#e4eaf0}
+#classification-shell details{background:#fff;border:1px solid #bfd7de;border-radius:12px;padding:12px 16px;margin-top:10px}
+#classification-shell summary{font-weight:800;cursor:pointer}
+#classification-shell li{margin:6px 0}
+#classification-shell .cc-foot{display:flex;gap:8px;justify-content:space-between;margin:12px 0}
+#classification-shell .cc-foot a{background:#086b78;color:white;padding:9px 14px;border-radius:8px;text-decoration:none;font-weight:700}
+#classification-shell a:focus-visible,#classification-shell summary:focus-visible{outline:3px solid #e49c1e;outline-offset:2px}
