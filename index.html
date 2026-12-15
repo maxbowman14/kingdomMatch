@@ -40,29 +40,41 @@ h1{
     pointer-events:none;
 }
 
-#diagramContainer{
-    position:relative;
-    display:inline-block;
+#diagramContainer {
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 1000px;
+    margin: 20px auto;
 }
 
-#diagram{
-    max-width:100%;
-    height:auto;
-    border:2px solid #333;
+#diagram {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: none;
 }
 
-.dropzone{
-    position:absolute;
-    width:130px;
-    height:42px;
-    background:white;
-    border:3px dashed #7c3aed;
-    border-radius:8px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    font-weight:bold;
-    font-size:16px;
+.dropzone {
+    position: absolute;
+
+    width: 13%;
+    height: 5%;
+
+    transform: translate(-50%, -50%);
+
+    background: white;
+    border: 3px dashed #7c3aed;
+    border-radius: 8px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-weight: bold;
+    font-size: clamp(10px, 1.5vw, 16px);
+
+    box-sizing: border-box;
 }
 
 .correct{
@@ -98,9 +110,11 @@ h1{
 
 <div id="diagramContainer">
 
-<img id="diagram"
-<img src="https://raw.githubusercontent.com/maxbowman14/kingdomMatch/main/domain.png" alt="Domain">alt="Domains and Kingdoms Tree">
-
+<img
+    id="diagram"
+    src="https://raw.githubusercontent.com/maxbowman14/kingdomMatch/main/domain.png"
+    alt="Domains and Kingdoms Tree"
+>
 <!-- TOP BOXES -->
 
 <div class="dropzone"
